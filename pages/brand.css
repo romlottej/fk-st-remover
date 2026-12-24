@@ -1,0 +1,12 @@
+/* The whole look in one place: a television test card, because the bleep is its sound. Studio grey, black type, and the seven bars.
+   The bars mean one thing only: here is a bleep. --flag is a marker pen: a swear word that can still be heard. */
+@font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --font: "Archivo", system-ui, sans-serif;
+  --ground: #c9cccd; --surface: #dfe1e1; --paper: #f7f8f7; --line: #a3a8aa; --edge: #5d6467;
+  --strong: #0e1112; --text: #23292b; --muted: #42494c;
+  --flag: #ffe04a; --stop: #a3140f;
+  --bars: linear-gradient(90deg, #f2f2f2 0 14.28%, #e8d21d 0 28.57%, #1fc4c9 0 42.85%, #22b14c 0 57.14%, #c93fc0 0 71.42%, #d3261e 0 85.71%, #2538c4 0);
+  --pad: clamp(16px, 3vw, 40px);
+  accent-color: var(--strong); color-scheme: light;
+}
