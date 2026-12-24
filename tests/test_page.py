@@ -54,4 +54,4 @@ def test_only_with_the_key(home):
     for a, h in ((u, {}), (u + 'api/files', {}), (home[1], {'Host': 'evil.example'})):
         with pytest.raises(urllib.error.HTTPError) as e: urllib.request.urlopen(urllib.request.Request(a, headers=h))
         assert e.value.code == 403
-def test_after_a_restart(page, desk, home): press(page, 'Bleep all'); until(lambda: '*' in desk.s['lines'][1][2]); k, _ = app.serve(home[0].root); f = next(iter(k.all.values())); assert f.s['lines'] == desk.s['lines'] and f.spoken == SAID
+def test_after_a_restart(page, desk, home): press(page, 'Bleep all'); until(lambda: '*shit*' in (desk.dir / 'file.json').read_text(encoding='utf-8')); k, _ = app.serve(home[0].root); f = next(iter(k.all.values())); assert f.s['lines'] == desk.s['lines'] and f.spoken == SAID
