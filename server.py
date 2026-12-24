@@ -11,15 +11,16 @@ class Settings:
     """for all files: your own words, how a bleep sounds, which speech model"""
     START = dict(more='', fine='', sound='beep', pad=.1, model='')
     def __init__(self, path):
-        self.path = path
+        self.path, self.lock = path, threading.Lock()
         try: d = json.loads(path.read_text(encoding='utf-8'))
         except (OSError, ValueError): d = {}
         self.put({k: v for k, v in d.items() if k in self.START} if isinstance(d, dict) else {}, False)
     def put(self, d, keep=True):
-        n = {**getattr(self, 'd', self.START), **{k: d[k] for k in self.START if k in d}}; n['pad'] = min(.5, max(0., float(n['pad']))); n['more'], n['fine'] = str(n['more'])[:5000], str(n['fine'])[:5000]
-        if n['sound'] not in ('beep', 'silence') or n['model'] not in ('', *listen.MODELS): raise ValueError('Unknown setting.')
-        self.d = n; self.find = swear.Finder(n['more'], n['fine'])
-        if keep: self.path.parent.mkdir(parents=True, exist_ok=True); files.write(self.path, n)
+        with self.lock:                                                            # two quick changes must not lose each other
+            n = {**getattr(self, 'd', self.START), **{k: d[k] for k in self.START if k in d}}; n['pad'] = min(.5, max(0., float(n['pad']))); n['more'], n['fine'] = str(n['more'])[:5000], str(n['fine'])[:5000]
+            if n['sound'] not in ('beep', 'silence') or n['model'] not in ('', *listen.MODELS): raise ValueError('Unknown setting.')
+            if keep: self.path.parent.mkdir(parents=True, exist_ok=True); files.write(self.path, n)
+            self.d, self.find = n, swear.Finder(n['more'], n['fine'])
 
 class Desk:
     """does one thing at a time, in the order it was asked"""
